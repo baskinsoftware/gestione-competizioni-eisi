@@ -1,8 +1,8 @@
 {
   "name": "Gestione Competizioni Baskin (Beta)",
   "short_name": "Baskin Beta",
-  "start_url": "/gestione-competizioni/pwa-beta/index.html",
-  "scope": "/gestione-competizioni/pwa-beta/",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0a0e1a",
   "theme_color": "#3b82f6",

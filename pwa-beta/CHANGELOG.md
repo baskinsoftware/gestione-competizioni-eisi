@@ -2,6 +2,15 @@
 
 ## Versione 4.x (nuovo ciclo di sviluppo)
 
+### v4.0b1 — Portabilità: solo percorsi relativi
+- **manifest.json**: `start_url`/`scope` da assoluti (`/gestione-competizioni/pwa-beta/`) a relativi (`./index.html`, `./`)
+- **index.html**: icona, fetch `versions.json`, registrazione SW e link al modulo Finali → tutti relativi (era anche puntata per errore all'icona del ramo `pwa`)
+- **finali.html**: fetch `versions.json` e registrazione SW → relativi
+- **sw.js**: `BASE` calcolato dinamicamente da `self.location` invece di hardcoded `/gestione-competizioni/...` — funziona a qualsiasi profondità e percorso di pubblicazione
+- **sw.js**: rimosso `save/demo.json` dalla pre-cache — non era mai referenziato dal codice applicativo e assumeva un livello di cartelle fisso (`../save/`) che si rompe se pubblicato senza una sottocartella `pwa`/`pwa-beta` intermedia
+- **sw.js**: installazione della cache resa "best effort" — un singolo file irraggiungibile non blocca più l'intera installazione del Service Worker (prima `cache.addAll()` falliva atomicamente)
+- Testato con Playwright in 3 scenari: sottocartella `pwa/` su dominio custom, percorso completamente arbitrario a più livelli, e struttura "flat" senza sottocartella `pwa` — tutti verificati senza errori console/rete
+
 ### v4.0b0 — Base da promozione 3.0 stabile
 - Ramo `pwa` promosso a **v3.0 stabile** — questa versione `pwa-beta` riparte da quella base come **4.0b0**
 - Nessuna modifica funzionale rispetto a 3.0b40

@@ -1,5 +1,10 @@
 # CHANGELOG — pwa (stabile)
 
+### v3.1 — Portabilità: solo percorsi relativi
+- Stessa correzione applicata al ramo beta 4.0b1: manifest, index.html, finali.html e sw.js ora usano esclusivamente percorsi relativi
+- L'app funziona correttamente a qualsiasi percorso di pubblicazione (dominio, sottocartella singola o nidificata, con o senza cartella `pwa` intermedia)
+- Rimossa dipendenza da `save/demo.json` nella pre-cache del Service Worker (mai usata dal codice, assumeva profondità di cartelle non garantita)
+
 ## v3.0 — Rilascio stabile (promozione da pwa-beta 3.0b40)
 
 Primo rilascio con redesign completo Material Design 3 + Noto Sans.

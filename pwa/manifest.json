@@ -1,8 +1,8 @@
 {
   "name": "Gestione Competizioni Baskin",
   "short_name": "Baskin",
-  "start_url": "/gestione-competizioni/pwa/index.html",
-  "scope": "/gestione-competizioni/pwa/",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#3b82f6",

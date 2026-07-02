@@ -1,19 +1,21 @@
 // ══════════════════════════════════════════════════════════
 // CONFIGURAZIONE — modificare qui per aggiornare il ramo
 // ══════════════════════════════════════════════════════════
-const SW_VERSION = '4.0b0';
-const BASEDIR    = '/gestione-competizioni';   // root repo — cambiare per nuovo ramo
-const BASE       = BASEDIR + '/pwa-beta';           // cartella istanza (pwa, pwa-beta, ecc.)
+const SW_VERSION = '4.0b1';
+// BASE calcolato dalla posizione reale di sw.js — funziona a qualsiasi
+// percorso di pubblicazione e a qualsiasi profondità di cartelle:
+// dominio radice, sottocartella singola, nidificata, con o senza cartella
+// "pwa"/"pwa-beta" intermedia. Nessuna assunzione sulla struttura esterna.
+const BASE = new URL('.', self.location).href;
 const CACHE_NAME = `gestione-competizioni-beta-sw-${SW_VERSION}`;
 
 const PRECACHE = [
-  `${BASE}/`,
-  `${BASE}/index.html`,
-  `${BASE}/finali.html`,
-  `${BASE}/manifest.json`,
-  `${BASE}/versions.json`,
-  `${BASE}/icon.svg`,
-  `${BASEDIR}/save/demo.json`,
+  BASE,
+  `${BASE}index.html`,
+  `${BASE}finali.html`,
+  `${BASE}manifest.json`,
+  `${BASE}versions.json`,
+  `${BASE}icon.svg`,
 ];
 
 const FONT_CACHE = `gestione-competizioni-beta-fonts-1`;
@@ -62,7 +64,14 @@ self.addEventListener('fetch', e => {
 
 self.addEventListener('install', e => {
   e.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(PRECACHE))
+    caches.open(CACHE_NAME).then(cache =>
+      // Pre-cache "best effort": ogni file viene messo in cache singolarmente.
+      // Se uno fallisse (rete instabile, file assente), non blocca l'installazione
+      // degli altri né l'attivazione del Service Worker.
+      Promise.all(PRECACHE.map(url =>
+        cache.add(url).catch(err => console.warn('[SW] precache fallita:', url, err))
+      ))
+    )
   );
 });
 
