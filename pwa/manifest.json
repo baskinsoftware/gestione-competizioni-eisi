@@ -1,6 +1,6 @@
 {
-  "name": "Gestione Competizioni Baskin (Beta)",
-  "short_name": "Baskin Beta",
+  "name": "Gestione Competizioni EISI (Beta)",
+  "short_name": "Comp. EISI Beta",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

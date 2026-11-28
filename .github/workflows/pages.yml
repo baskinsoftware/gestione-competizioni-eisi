@@ -40,7 +40,7 @@ jobs:
       - name: Compone il sito
         run: |
           set -e
-          APP="Gestione Competizioni Baskin"
+          APP="Gestione Competizioni EISI"
           mkdir -p _site
           has() { git cat-file -e "origin/$1:pwa/index.html" 2>/dev/null; }
           export_branch() { # ramo destinazione

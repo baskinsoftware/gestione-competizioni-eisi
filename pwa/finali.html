@@ -8,10 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <meta name="theme-color" content="var(--md-primary)">
-<title>Gestione Competizioni Baskin — Sorteggio & Designazioni</title>
+<title>Gestione Competizioni EISI — Sorteggio & Designazioni</title>
 <style>
 /* ══════════════════════════════════════════════════════════
-   GESTIONE COMPETIZIONI BASKIN — Material Design 3
+   GESTIONE COMPETIZIONI EISI — Material Design 3
    Font: Noto Sans (FOSS, Google)
    Tema: chiaro / scuro / auto (override in Opzioni)
    Mobile-first: 1-smartphone 2-tablet 3-PC
@@ -698,7 +698,7 @@ input[type="time"].inp,input[type="date"].inp{min-height:48px}
 <body>
 
 <div id="header">
-  <div class="eyebrow">🏀 Gestione Competizioni Baskin</div>
+  <div class="eyebrow">🏀 Gestione Competizioni EISI</div>
   <div id="version-badge" style="font-size:10px;color:var(--md-on-surface-v);letter-spacing:2px">
     finali.html v <span id="ver-num">26.2b1</span>
     <span id="ver-update" style="display:none;color:var(--md-amber);margin-left:8px;cursor:pointer" onclick="window.location.reload()">⬆ Aggiornamento disponibile — ricarica</span>
@@ -2920,7 +2920,7 @@ td{padding:4px 8px;border:1px solid #ddd}
   <div class="nota ${notaClass}">${notaTesto}</div>
   <div class="th">${turnoLabel}</div>
   ${bodyHtml}
-  <div class="ft">Gestione Competizioni Baskin · finali.html v ${VERSION}${isConfermato?'':'  —  ⚠ Provvisorie'}</div>
+  <div class="ft">Gestione Competizioni EISI · finali.html v ${VERSION}${isConfermato?'':'  —  ⚠ Provvisorie'}</div>
   </body></html>`;
   scaricaHTML(html,`designazioni-${(TURNI_LABEL_SHORT[turnoIdx]||'finali').replace(/ /g,'-').toLowerCase()}.html`);
 }
@@ -2979,7 +2979,7 @@ ${slot.terna?slot.terna.map(arb=>`<div class="ar"><span class="fb" style="backgr
 <table><tr><th>Arbitro</th><th>Ruolo</th><th>ST</th><th>Designazioni Gironi</th><th style="text-align:center">N.</th></tr>
 ${arbitroRighe.map(arb=>`<tr><td style="font-weight:bold">${arb.nd}</td><td style="color:${GRUPPO_COLOR_P[arb.gruppo]}">Arb. ${arb.gruppo}</td><td style="font-size:11px">${arb.st||arb.regione}</td><td style="color:#555;font-size:11px">${arb.partite.join(', ')||'—'}</td><td style="text-align:center;font-weight:bold">${arb.partite.length}</td></tr>`).join('')}
 </table>
-<div class="ft">Gestione Competizioni Baskin · finali.html v ${VERSION}</div>
+<div class="ft">Gestione Competizioni EISI · finali.html v ${VERSION}</div>
 </body></html>`;
   scaricaHTML(html,'designazioni-arbitrali.html');
 }

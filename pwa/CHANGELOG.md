@@ -1,4 +1,4 @@
-# CHANGELOG — Gestione Competizioni Baskin
+# CHANGELOG — Gestione Competizioni EISI
 
 Da questa versione vale la regola di versioning comune ai progetti Baskin (v3):
 `AA.M[.P]` con anno a due cifre, numero progressivo di release dell'anno e patch
@@ -12,7 +12,7 @@ stabile, il ramo `beta` le pre-release (la cartella `pwa-beta` non esiste più).
 
 ## v26.1.1 — Nuova organizzazione e rebrand
 - Repository spostato nell'organizzazione **baskinsoftware** (`gestione-competizioni-eisi`); dati di sync in `baskinsoftware/gestione-competizioni-eisi_data`
-- Nome unico **Gestione Competizioni Baskin** in launcher, modulo Finali e stampe; tolti i riferimenti a uncledan.it
+- Nome unico **Gestione Competizioni EISI** (app per le competizioni Baskin organizzate da EISI) in launcher, modulo Finali, stampe e manifest; tolti i riferimenti a uncledan.it
 - Versioning Baskin v3: la 3.1 diventa **26.1.1**, unica versione per launcher, finali.html, sw.js, manifest e versions.json
 - Rimossa la cartella `pwa-beta`: le beta sono pubblicate dal ramo `beta` su `/beta/`
 - GitHub Actions: pubblicazione su Pages (main → `/`, beta → `/beta/`, vecchi `/pwa/` e `/pwa-beta/` reindirizzati) e workflow Release manuale
@@ -43,7 +43,7 @@ Per il dettaglio delle 40 versioni beta vedi `pwa-beta/CHANGELOG.md` nella crono
 
 ---
 
-# CHANGELOG — Gestione Competizioni Baskin
+# CHANGELOG — Gestione Competizioni EISI
 ## finali.html
 
 ---
