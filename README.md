@@ -2,19 +2,23 @@
 
 Applicazione web progressiva (PWA) per la gestione completa di competizioni Baskin: sorteggio gironi, calendario partite, designazioni arbitrali automatiche, risultati, classifiche e finali.
 
-[![Apri App Stabile](https://img.shields.io/badge/🏀%20App%20Stabile%203.1-1a56a0?style=for-the-badge&logoColor=white)](https://uncledan.github.io/gestione-competizioni/pwa/)
-[![Apri App Beta](https://img.shields.io/badge/⚠%20Beta%204.0b1-dc2626?style=for-the-badge&logoColor=white)](https://uncledan.github.io/gestione-competizioni/pwa-beta/)
+[![Apri App Stabile](https://img.shields.io/badge/🏀%20App%20Stabile-1a56a0?style=for-the-badge&logoColor=white)](https://baskinsoftware.github.io/gestione-competizioni-eisi/)
+[![Apri App Beta](https://img.shields.io/badge/⚠%20App%20Beta-dc2626?style=for-the-badge&logoColor=white)](https://baskinsoftware.github.io/gestione-competizioni-eisi/beta/)
 
-**Repo privato sync:** https://github.com/UncleDan/gestione-competizioni-private
+- **Repository:** [`baskinsoftware/gestione-competizioni-eisi`](https://github.com/baskinsoftware/gestione-competizioni-eisi)
+- **Repository dati (sync, privato):** [`baskinsoftware/gestione-competizioni-eisi_data`](https://github.com/baskinsoftware/gestione-competizioni-eisi_data)
 
 ---
 
 ## Struttura del progetto
 
 ```
-gestione-competizioni/
+gestione-competizioni-eisi/
 ├── README.md
 ├── .gitignore
+├── .github/workflows/
+│   ├── pages.yml             ← pubblicazione su GitHub Pages (main → /, beta → /beta/)
+│   └── release.yml           ← creazione release manuale (Actions → Release)
 ├── config/
 │   └── demo-sync.json        ← template config sync (gli altri file sono ignorati da git)
 ├── save/
@@ -34,24 +38,47 @@ gestione-competizioni/
 
 ---
 
-## Deploy su GitHub Pages
+## Rami e pubblicazione su GitHub Pages
 
-1. Crea il repo `gestione-competizioni` su GitHub (account: `uncledan`)
-2. Carica tutti i file mantenendo la struttura
-3. **Settings → Pages → Branch: main → / (root) → Save**
-4. L'app è disponibile su `https://uncledan.github.io/gestione-competizioni/pwa/`
+| Ramo   | Contenuto               | Indirizzo |
+|--------|-------------------------|-----------|
+| `main` | versione **stabile**    | `https://baskinsoftware.github.io/gestione-competizioni-eisi/` |
+| `beta` | versione **beta** (pre-release) | `https://baskinsoftware.github.io/gestione-competizioni-eisi/beta/` |
+
+Il workflow `pages.yml` pubblica a ogni push su `main` o `beta`, ricomponendo il sito con l'ultimo stato di entrambi i rami (la cartella `pwa/` di ciascun ramo). I vecchi indirizzi `/pwa/` e `/pwa-beta/` reindirizzano rispettivamente a `/` e a `/beta/`.
+
+Impostazione una tantum: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+Le modifiche si fanno sul ramo `beta` e arrivano su `main` tramite pull request quando la versione è stabile.
+
+---
+
+## Versioning e release
+
+Regola di versioning comune ai progetti Baskin (**v3**): `AA.M[.P]`, con anno a due cifre, numero progressivo di release dell'anno (da 0) e patch scritta solo se serve: `26.0`, `26.0.1`, `26.1`, `26.1.1`. Le pre-release hanno il suffisso `aN`, `bN` o `RCN` (es. `26.2b1`). Tag: `v` + versione.
+
+L'app ha **un'unica versione** per tutti i file. A ogni release aggiornarla in:
+- `pwa/index.html` → `APP_VERSION` (e il testo di `#app-ver`)
+- `pwa/finali.html` → `VERSION` (e il testo di `#ver-num`)
+- `pwa/sw.js` → `SW_VERSION`
+- `pwa/versions.json` e `pwa/manifest.json` → `version`
+- `pwa/CHANGELOG.md`
+
+Il badge **STABILE/BETA** del launcher si ricava dalla versione (suffisso `aN`/`bN`/`RCN` = beta).
+
+Per pubblicare una release: **Actions → Release → Run workflow**, indicando versione e ramo (`main` per le stabili, `beta` per le pre-release, che vengono segnate come pre-release in automatico). Gli interruttori *App Android* / *App iOS* sono disattivati: per ora non ci sono workflow delle app.
 
 ---
 
 ## Installazione come app (PWA)
 
 ### Android / Tablet
-1. Apri `https://uncledan.github.io/gestione-competizioni/pwa/` in Chrome
+1. Apri `https://baskinsoftware.github.io/gestione-competizioni-eisi/` in Chrome
 2. Tocca ⋮ → **Aggiungi alla schermata Home**, oppure usa il pulsante **⬇ Installa App**
 
 ### PC (Windows / Mac / Linux)
 1. Apri l'URL in Chrome o Edge
-2. Clicca l'icona ⊕ nella barra degli indirizzi → **Installa Gestione Competizioni**
+2. Clicca l'icona ⊕ nella barra degli indirizzi → **Installa Gestione Competizioni Baskin**
 
 L'app funziona **offline** dopo la prima apertura grazie al service worker.
 
@@ -139,15 +166,14 @@ Il pulsante **↺ Reset** nella tabbar ripristina tutti i dati di esempio (nomi 
   nome: 'Nazionale 2027',
   desc: 'Descrizione del modulo',
   anno: '2027',
-  versione: '1.0',
-  file: `${BASE}/nazionale-2027.html`,
+  versione: APP_VERSION,
+  file: 'nazionale-2027.html',
   icon: '🏀',
   attivo: true,
 }
 ```
 3. Aggiungi il file al array `PRECACHE` in `pwa/sw.js`
-4. Aggiorna `pwa/versions.json`
-5. Fai push — la PWA si aggiorna automaticamente
+4. Fai push sul ramo `beta` — la PWA beta si aggiorna automaticamente
 
 ---
 
@@ -158,15 +184,15 @@ Copia `config/demo-sync.json` in `config/sync-config.json` e compila:
 ```json
 {
   "provider": "github",
-  "repo": "UncleDan/gestione-competizioni-private",
+  "repo": "baskinsoftware/gestione-competizioni-eisi_data",
   "branch": "main",
-  "path": "saves",
+  "path": "sync",
   "token": "IL_TUO_PERSONAL_ACCESS_TOKEN",
   "user": "SIGLA_UTENTE"
 }
 ```
 
-Il token PAT deve avere permesso `contents: write` sul repo privato. Il campo `email` è opzionale (default: `SIGLA@gestione-competizioni.local`). Il file **non va mai committato** (è in `.gitignore`).
+Il token PAT (fine-grained, con *Resource owner* l'organizzazione `baskinsoftware`) deve avere permesso `contents: write` sul repo dati. Il campo `email` è opzionale (default: `SIGLA@gestione-competizioni.local`). Il file **non va mai committato** (è in `.gitignore`).
 
 ---
 
@@ -192,4 +218,4 @@ Il token PAT deve avere permesso `contents: write` sul repo privato. Il campo `e
 
 ---
 
-*Gestione Competizioni Baskin — uncledan.it · 2026*
+*Gestione Competizioni Baskin — Daniele Lolli (UncleDan) · [baskinsoftware](https://github.com/baskinsoftware) · 2026*

@@ -103,6 +103,12 @@ h1{
   border:1px solid var(--md-green);
   border-radius:var(--md-radius-full);font-size:11px;font-weight:700;letter-spacing:1px;
 }
+.beta-badge{
+  display:inline-block;margin:0 auto 24px;padding:4px 14px;
+  background:var(--md-amber-c);color:var(--md-amber);
+  border:1px solid var(--md-amber);
+  border-radius:var(--md-radius-full);font-size:11px;font-weight:700;letter-spacing:1px;
+}
 .moduli{display:flex;flex-direction:column;gap:14px;width:100%;max-width:440px}
 .modulo{
   display:flex;align-items:center;gap:16px;
@@ -126,6 +132,7 @@ h1{
 
 .footer{margin-top:40px;font-size:10px;color:var(--md-outline);letter-spacing:1.5px;text-align:center}
 .footer .ver-line{margin-top:4px;color:var(--md-outline-v)}
+.footer a{color:inherit}
 
 /* ── Tema toggle ── */
 .tema-row{display:flex;gap:8px;margin-top:24px}
@@ -179,8 +186,8 @@ h1{
 
 <div class="logo">🏀</div>
 <h1>Gestione Competizioni</h1>
-<div class="sub">BASKIN · UNCLEDAN.IT</div>
-<div class="stable-badge">✓ VERSIONE STABILE</div>
+<div class="sub">BASKIN</div>
+<div class="stable-badge" id="channel-badge">✓ VERSIONE STABILE</div>
 
 <div class="moduli" id="moduli-list">
   <!-- Popolato da JS -->
@@ -197,8 +204,8 @@ h1{
 <div id="sw-status"></div>
 
 <div class="footer">
-  <div>Launcher v 3.1 · 2026 · uncledan.it</div>
-  <div class="ver-line">sw.js v 3.1 · manifest v 1.3</div>
+  <div>Gestione Competizioni Baskin v <span id="app-ver">26.1.1</span> · 2026</div>
+  <div class="ver-line">Daniele Lolli (UncleDan) · <a href="https://github.com/baskinsoftware/gestione-competizioni-eisi" target="_blank" rel="noopener noreferrer">Codice sorgente su GitHub ↗</a></div>
 </div>
 
 <div id="update-toast" onclick="applicaAggiornamento()">
@@ -208,6 +215,22 @@ h1{
 
 <script>
 // Percorsi relativi alla cartella corrente — portabile su qualsiasi base URL
+
+// ── Versione ──────────────────────────────────────────────────────────────
+// Unica versione dell'app (regola di versioning Baskin v3: AA.M[.P] con
+// eventuale suffisso aN/bN/RCN per le pre-release del ramo beta).
+// Aggiornare ad ogni release insieme a finali.html, sw.js, versions.json e manifest.json.
+const APP_VERSION = '26.1.1';
+const IS_PRERELEASE = /(a|b|RC)\d+$/.test(APP_VERSION);
+(function(){
+  document.getElementById('app-ver').textContent = APP_VERSION;
+  if(IS_PRERELEASE){
+    const b = document.getElementById('channel-badge');
+    b.className = 'beta-badge';
+    b.textContent = '⚠ VERSIONE BETA';
+    document.title = 'Gestione Competizioni Baskin (Beta)';
+  }
+})();
 
 // ── Tema ──────────────────────────────────────────────────────────────────
 function impostaTema(tema){
@@ -235,19 +258,19 @@ async function verificaAggiornamenti(){
   btn.textContent = '🔄 Controllo in corso...';
   btn.className = 'action-btn checking';
   try {
-    const cached  = await caches.match(`${BASE}/versions.json`);
+    const cached  = await caches.match('versions.json');
     const current = cached ? await cached.json() : null;
 
     const res = await fetch(`versions.json?_=${Date.now()}`);
     if(!res.ok) throw new Error('HTTP '+res.status);
     const remote = await res.json();
 
-    const launcherVer = '3.1';
+    const launcherVer = APP_VERSION;
     const KNOWN_VERSIONS = {
-      'finali.html':    '3.1',
-      'pwa/index.html': launcherVer,
-      'sw.js':          '3.1',
-      'manifest.json':  '1.3',
+      'finali.html':    APP_VERSION,
+      'pwa/index.html': APP_VERSION,
+      'sw.js':          APP_VERSION,
+      'manifest.json':  APP_VERSION,
     };
 
     if(!current){
@@ -272,7 +295,11 @@ async function verificaAggiornamenti(){
       setTimeout(()=>{ btn.textContent='🔄 Verifica aggiornamenti'; btn.className='action-btn'; },3000);
     } else {
       const cmp=(a,b)=>{
-        const pa=String(a).split('.').map(Number),pb=String(b).split('.').map(Number);
+        // AA.M[.P][aN|bN|RCN]: le pre-release precedono la versione finale
+        const parse=v=>{const m=String(v).match(/^([\d.]+)(?:(a|b|RC)(\d+))?$/)||[,String(v)];
+          const n=m[1].split('.').map(Number);while(n.length<4)n.push(0);
+          n.push(m[2]?({a:1,b:2,RC:3})[m[2]]:4,m[3]?Number(m[3]):0);return n;};
+        const pa=parse(a),pb=parse(b);
         for(let i=0;i<Math.max(pa.length,pb.length);i++){const x=pa[i]||0,y=pb[i]||0;if(x!==y)return x<y?-1:1;}
         return 0;
       };
@@ -289,7 +316,7 @@ async function verificaAggiornamenti(){
       }
       btn.className='action-btn';
       if('serviceWorker' in navigator){
-        const reg=await navigator.serviceWorker.getRegistration(`${BASE}/`);
+        const reg=await navigator.serviceWorker.getRegistration('./');
         if(reg)await reg.update();
       }
     }
@@ -306,7 +333,7 @@ const MODULI = [
     nome: 'Finali Nazionali',
     desc: 'Sorteggio gironi · Designazioni arbitrali · Risultati',
     anno: '2026',
-    versione: '3.1',
+    versione: APP_VERSION,
     file: 'finali.html',
     icon: '🏆',
     attivo: true,

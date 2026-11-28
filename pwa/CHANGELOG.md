@@ -1,4 +1,19 @@
-# CHANGELOG — pwa (stabile)
+# CHANGELOG — Gestione Competizioni Baskin
+
+Da questa versione vale la regola di versioning comune ai progetti Baskin (v3):
+`AA.M[.P]` con anno a due cifre, numero progressivo di release dell'anno e patch
+scritta solo se serve; pre-release con suffisso `aN`, `bN` o `RCN` (es. `26.2b1`).
+L'app ha un'unica versione per tutti i file. Il ramo `main` pubblica la versione
+stabile, il ramo `beta` le pre-release (la cartella `pwa-beta` non esiste più).
+
+## v26.1.1 — Nuova organizzazione e rebrand
+- Repository spostato nell'organizzazione **baskinsoftware** (`gestione-competizioni-eisi`); dati di sync in `baskinsoftware/gestione-competizioni-eisi_data`
+- Nome unico **Gestione Competizioni Baskin** in launcher, modulo Finali e stampe; tolti i riferimenti a uncledan.it
+- Versioning Baskin v3: la 3.1 diventa **26.1.1**, unica versione per launcher, finali.html, sw.js, manifest e versions.json
+- Rimossa la cartella `pwa-beta`: le beta sono pubblicate dal ramo `beta` su `/beta/`
+- GitHub Actions: pubblicazione su Pages (main → `/`, beta → `/beta/`, vecchi `/pwa/` e `/pwa-beta/` reindirizzati) e workflow Release manuale
+- Service worker: cache con il percorso nel nome (`…@/percorso/`), così stabile e beta sulla stessa origine non si cancellano a vicenda le cache
+- Launcher: corretto "Verifica aggiornamenti" (usava una variabile `BASE` non definita) e confronto versioni con suffissi beta; badge STABILE/BETA ricavato dalla versione
 
 ### v3.1 — Portabilità: solo percorsi relativi
 - Stessa correzione applicata al ramo beta 4.0b1: manifest, index.html, finali.html e sw.js ora usano esclusivamente percorsi relativi
@@ -8,7 +23,7 @@
 ## v3.0 — Rilascio stabile (promozione da pwa-beta 3.0b40)
 
 Primo rilascio con redesign completo Material Design 3 + Noto Sans.
-Per il dettaglio delle 40 versioni beta vedi `pwa-beta/CHANGELOG.md`.
+Per il dettaglio delle 40 versioni beta vedi `pwa-beta/CHANGELOG.md` nella cronologia git (cartella rimossa in 26.1.1).
 
 ### Principali novità rispetto alla v2.11.5
 - Redesign completo Material Design 3: token CSS per tema chiaro/scuro/auto
