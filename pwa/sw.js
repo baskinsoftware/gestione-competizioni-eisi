@@ -1,13 +1,18 @@
 // ══════════════════════════════════════════════════════════
-// CONFIGURAZIONE — modificare qui per aggiornare il ramo
+// CONFIGURAZIONE — aggiornare SW_VERSION ad ogni release
+// (regola di versioning Baskin v3: AA.M[.P] con eventuale aN/bN/RCN)
 // ══════════════════════════════════════════════════════════
-const SW_VERSION = '3.1';
+const SW_VERSION = '26.1.1';
 // BASE calcolato dalla posizione reale di sw.js — funziona a qualsiasi
 // percorso di pubblicazione e a qualsiasi profondità di cartelle:
 // dominio radice, sottocartella singola, nidificata, con o senza cartella
-// "pwa"/"pwa-beta" intermedia. Nessuna assunzione sulla struttura esterna.
+// intermedia. Nessuna assunzione sulla struttura esterna.
 const BASE = new URL('.', self.location).href;
-const CACHE_NAME = `gestione-competizioni-sw-${SW_VERSION}`;
+// Stabile (/) e beta (/beta/) stanno sulla stessa origine: il nome della cache
+// contiene il percorso dopo "@", così ognuna cancella solo le proprie cache
+// vecchie e non quelle dell'altra.
+const CACHE_PREFIX = `gestione-competizioni-baskin@${new URL(BASE).pathname}`;
+const CACHE_NAME = `${CACHE_PREFIX}-${SW_VERSION}`;
 
 const PRECACHE = [
   BASE,
@@ -78,7 +83,10 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE_NAME && k !== FONT_CACHE).map(k => caches.delete(k)))
+      Promise.all(keys.filter(k => k !== CACHE_NAME && k !== FONT_CACHE && (
+        k.startsWith(CACHE_PREFIX + '-') ||                         // versioni precedenti di questa istanza
+        (k.startsWith('gestione-competizioni-') && !k.includes('@')) // vecchio schema senza "@"
+      )).map(k => caches.delete(k)))
     )
   );
   self.clients.claim();
