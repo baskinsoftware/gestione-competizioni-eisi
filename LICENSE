@@ -1,0 +1,34 @@
+MIT License
+
+Copyright (c) 2026 Daniele Lolli (UncleDan)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Note (non fanno parte del testo della licenza MIT):
+
+- Marchi: «EISI» e «Baskin» sono marchi registrati rispettivamente da Ente
+  Italiano Sport Inclusivi e Associazione Baskin. Il nome dell'app li usa solo
+  per indicare a quali competizioni è destinata; la licenza MIT copre il codice
+  sorgente di questo repository e non concede alcun diritto sui marchi.
+- Font: l'app carica a runtime il font Noto Sans da Google Fonts (SIL Open
+  Font License 1.1); il font non è incluso nel repository.
+- Dati: i dati reali (squadre, arbitri, designazioni) non fanno parte del
+  repository né di questa licenza; save/demo.json contiene solo dati fittizi.
