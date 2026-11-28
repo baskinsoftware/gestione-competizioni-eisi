@@ -2,7 +2,7 @@
 // CONFIGURAZIONE — aggiornare SW_VERSION ad ogni release
 // (regola di versioning Baskin v3: AA.M[.P] con eventuale aN/bN/RCN)
 // ══════════════════════════════════════════════════════════
-const SW_VERSION = '26.1.1';
+const SW_VERSION = '26.2b1';
 // BASE calcolato dalla posizione reale di sw.js — funziona a qualsiasi
 // percorso di pubblicazione e a qualsiasi profondità di cartelle:
 // dominio radice, sottocartella singola, nidificata, con o senza cartella

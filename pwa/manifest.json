@@ -1,6 +1,6 @@
 {
-  "name": "Gestione Competizioni Baskin",
-  "short_name": "Baskin",
+  "name": "Gestione Competizioni Baskin (Beta)",
+  "short_name": "Baskin Beta",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -18,5 +18,5 @@
       "type": "image/png"
     }
   ],
-  "version": "26.1.1"
+  "version": "26.2b1"
 }

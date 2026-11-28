@@ -6,6 +6,10 @@ scritta solo se serve; pre-release con suffisso `aN`, `bN` o `RCN` (es. `26.2b1`
 L'app ha un'unica versione per tutti i file. Il ramo `main` pubblica la versione
 stabile, il ramo `beta` le pre-release (la cartella `pwa-beta` non esiste più).
 
+## v26.2b1 — Inizio ciclo 26.2 (beta)
+- Ramo `beta` allineato alla 26.1.1 (nuova organizzazione e rebrand), pubblicato su `/beta/`
+- Nessuna modifica funzionale: pronto per le prossime implementazioni
+
 ## v26.1.1 — Nuova organizzazione e rebrand
 - Repository spostato nell'organizzazione **baskinsoftware** (`gestione-competizioni-eisi`); dati di sync in `baskinsoftware/gestione-competizioni-eisi_data`
 - Nome unico **Gestione Competizioni Baskin** in launcher, modulo Finali e stampe; tolti i riferimenti a uncledan.it
