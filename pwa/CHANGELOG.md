@@ -6,6 +6,11 @@ scritta solo se serve; pre-release con suffisso `aN`, `bN` o `RCN` (es. `26.2b1`
 L'app ha un'unica versione per tutti i file. Il ramo `main` pubblica la versione
 stabile, il ramo `beta` le pre-release (la cartella `pwa-beta` non esiste più).
 
+## v26.1.2 — Licenza
+- Aggiunto il file `LICENSE`: codice sotto licenza **MIT**, © 2026 Daniele Lolli (UncleDan), con note su marchi EISI/Baskin, font Noto Sans (OFL 1.1) e dati reali esclusi
+- README: nuova sezione **Licenza**; launcher: link alla licenza accanto al codice sorgente
+- Intestazione con copyright e licenza in `index.html`, `finali.html` e `sw.js`
+
 ## v26.1.1 — Nuova organizzazione e rebrand
 - Repository spostato nell'organizzazione **baskinsoftware** (`gestione-competizioni-eisi`); dati di sync in `baskinsoftware/gestione-competizioni-eisi_data`
 - Nome unico **Gestione Competizioni EISI** (app per le competizioni Baskin organizzate da EISI) in launcher, modulo Finali, stampe e manifest; tolti i riferimenti a uncledan.it

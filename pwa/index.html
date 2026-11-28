@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Gestione Competizioni EISI — Copyright (c) 2026 Daniele Lolli (UncleDan) — Licenza MIT (vedi LICENSE) -->
 <html lang="it" data-theme="light">
 <head>
 <meta charset="utf-8">
@@ -204,8 +205,8 @@ h1{
 <div id="sw-status"></div>
 
 <div class="footer">
-  <div>Gestione Competizioni EISI v <span id="app-ver">26.1.1</span> · 2026</div>
-  <div class="ver-line">Daniele Lolli (UncleDan) · <a href="https://github.com/baskinsoftware/gestione-competizioni-eisi" target="_blank" rel="noopener noreferrer">Codice sorgente su GitHub ↗</a></div>
+  <div>Gestione Competizioni EISI v <span id="app-ver">26.1.2</span> · 2026</div>
+  <div class="ver-line">Daniele Lolli (UncleDan) · <a href="https://github.com/baskinsoftware/gestione-competizioni-eisi" target="_blank" rel="noopener noreferrer">Codice sorgente su GitHub ↗</a> · <a href="https://github.com/baskinsoftware/gestione-competizioni-eisi/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licenza MIT ↗</a></div>
 </div>
 
 <div id="update-toast" onclick="applicaAggiornamento()">
@@ -220,7 +221,7 @@ h1{
 // Unica versione dell'app (regola di versioning Baskin v3: AA.M[.P] con
 // eventuale suffisso aN/bN/RCN per le pre-release del ramo beta).
 // Aggiornare ad ogni release insieme a finali.html, sw.js, versions.json e manifest.json.
-const APP_VERSION = '26.1.1';
+const APP_VERSION = '26.1.2';
 const IS_PRERELEASE = /(a|b|RC)\d+$/.test(APP_VERSION);
 (function(){
   document.getElementById('app-ver').textContent = APP_VERSION;
