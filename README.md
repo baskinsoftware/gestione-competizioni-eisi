@@ -15,6 +15,7 @@ Applicazione web progressiva (PWA) per la gestione completa di competizioni Bask
 ```
 gestione-competizioni-eisi/
 ├── README.md
+├── LICENSE                   ← licenza MIT
 ├── .gitignore
 ├── .github/workflows/
 │   ├── pages.yml             ← pubblicazione su GitHub Pages (main → /, beta → /beta/)
@@ -205,6 +206,22 @@ Il token PAT (fine-grained, con *Resource owner* l'organizzazione `baskinsoftwar
 - Algoritmo di backtracking esaustivo per designazioni ottimali
 - GitHub REST API per sincronizzazione collaborativa
 - Stampa via browser nativo o pdfmake (opzionale, richiede connessione)
+
+---
+
+## Licenza
+
+Codice rilasciato sotto licenza **MIT** (vedi [`LICENSE`](LICENSE)) — open source. Copyright © 2026 Daniele Lolli (UncleDan).
+
+> I marchi «EISI» e «Baskin» sono registrati rispettivamente da Ente Italiano
+> Sport Inclusivi e Associazione Baskin. Il nome dell'app li usa solo per
+> indicare a quali competizioni è destinata: la licenza MIT copre il codice
+> sorgente di questo repository e non concede alcun diritto sui marchi.
+
+- Il font **Noto Sans** è caricato a runtime da Google Fonts (SIL Open Font License 1.1) e non è incluso nel repository.
+- I dati reali (squadre, arbitri, designazioni) non fanno parte del repository né della licenza; `save/demo.json` contiene solo dati fittizi.
+
+Nel launcher dell'app sono presenti i link al **codice sorgente** e alla **licenza**.
 
 ---
 
