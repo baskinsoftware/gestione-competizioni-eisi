@@ -1,6 +1,6 @@
 {
-  "name": "Gestione Competizioni Baskin",
-  "short_name": "Baskin",
+  "name": "Gestione Competizioni EISI",
+  "short_name": "Comp. EISI",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
