@@ -1,4 +1,4 @@
-# Gestione Competizioni Baskin
+# Gestione Competizioni EISI
 
 Applicazione web progressiva (PWA) per la gestione completa di competizioni Baskin: sorteggio gironi, calendario partite, designazioni arbitrali automatiche, risultati, classifiche e finali.
 
@@ -78,7 +78,7 @@ Per pubblicare una release: **Actions → Release → Run workflow**, indicando 
 
 ### PC (Windows / Mac / Linux)
 1. Apri l'URL in Chrome o Edge
-2. Clicca l'icona ⊕ nella barra degli indirizzi → **Installa Gestione Competizioni Baskin**
+2. Clicca l'icona ⊕ nella barra degli indirizzi → **Installa Gestione Competizioni EISI**
 
 L'app funziona **offline** dopo la prima apertura grazie al service worker.
 
@@ -218,4 +218,4 @@ Il token PAT (fine-grained, con *Resource owner* l'organizzazione `baskinsoftwar
 
 ---
 
-*Gestione Competizioni Baskin — Daniele Lolli (UncleDan) · [baskinsoftware](https://github.com/baskinsoftware) · 2026*
+*Gestione Competizioni EISI — Daniele Lolli (UncleDan) · [baskinsoftware](https://github.com/baskinsoftware) · 2026*
